@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5eee7">
+<title>Lovely Fashion Lab</title>
+<style>
+:root{--ink:#332a25;--muted:#8c7e73;--paper:#fbf8f4;--sand:#eee4da;--line:#e7ddd4;--accent:#8b6855;--white:#fff}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:22px 18px 16px;background:linear-gradient(135deg,#f2e8df,#fbf8f4);border-bottom:1px solid var(--line)}
+.brand{font-family:Georgia,serif;letter-spacing:.13em;font-size:12px;color:var(--accent);font-weight:bold}
+h1{font:normal 30px Georgia,serif;margin:8px 0 4px} header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:16px 14px 36px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 18px #60452a0a}
+h2{font:normal 19px Georgia,serif;margin:0 0 12px}
+.small{font-size:12px;color:var(--muted);line-height:1.45}
+label{display:block;font-size:12px;font-weight:650;margin:11px 0 6px;color:#66564b}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+input[type=file]{padding:10px;font-size:12px}
+textarea{min-height:65px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:12px;padding:13px 15px;background:var(--ink);color:white;font-weight:650;font-size:14px;width:100%;cursor:pointer}
+.btn.secondary{background:var(--sand);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-size:12px;background:#fff;cursor:pointer}
+.pill.active{background:#e9ddd2;border-color:#cbb5a4}
+#thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.thumb{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#f2eee9;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb span{position:absolute;bottom:0;left:0;right:0;background:#30251dcc;color:#fff;padding:5px;font-size:10px;text-align:center}
+#previewWrap{background:#e9e1da;border-radius:14px;padding:10px}
+canvas{display:block;width:100%;height:auto;background:#fff;border-radius:7px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.notice{background:#f7f0e9;border:1px solid #eadbce;padding:11px;border-radius:12px;font-size:12px;line-height:1.5;color:#6d594a}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:6px 20px 28px}
+.hidden{display:none}
+@media(min-width:650px){main{padding-top:24px}.grid.wide{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">LOVELY THRIFT SHOP</div>
+ <h1>Lovely Fashion Lab</h1>
+ <p>Your little studio for curated fashion catalog images.</p>
+</header>
+<main>
+ <section class="card">
+  <h2>01. Upload your finds</h2>
+  <p class="small">Choose one or several clothing photos from your phone. Images stay in your browser and are not uploaded to a server.</p>
+  <label for="photos">Select photos</label>
+  <input id="photos" type="file" accept="image/*" multiple>
+  <div id="thumbs"></div>
+  <p class="small" id="photoCount">No photos selected yet.</p>
+ </section>
+
+ <section class="card">
+  <h2>02. Choose a layout</h2>
+  <div class="pills" id="layouts">
+   <button class="pill active" data-layout="single">Solo Muse</button>
+   <button class="pill" data-layout="duo">Korean Duo</button>
+   <button class="pill" data-layout="triple">Triple Edit</button>
+  </div>
+  <label for="template">Style template</label>
+  <select id="template">
+   <option value="classic">Clean Korean Studio</option>
+   <option value="warm">Warm Beige Boutique</option>
+   <option value="minimal">Soft Minimal</option>
+   <option value="custom">My Custom Colors</option>
+  </select>
+  <div class="grid">
+   <div><label for="bg">Background color</label><input id="bg" type="color" value="#f4f2ef"></div>
+   <div><label for="ink">Text color</label><input id="ink" type="color" value="#292522"></div>
+  </div>
+  <label for="exportSize">Export size</label>
+  <select id="exportSize">
+   <option value="portrait">Instagram portrait · 4:5</option>
+   <option value="square">Square · 1:1</option>
+   <option value="story">Story · 9:16</option>
+  </select>
+ </section>
+
+ <section class="card">
+  <h2>03. Product details</h2>
+  <div class="grid">
+   <div><label for="shop">Shop name</label><input id="shop" value="LOVELY THRIFT SHOP"></div>
+   <div><label for="collection">Collection label</label><input id="collection" value="HANDPICKED FINDS"></div>
+  </div>
+  <label for="codes">Product codes (separate with commas)</label>
+  <input id="codes" placeholder="e.g. b116, b122, b128">
+  <label for="caption">Optional small text</label>
+  <input id="caption" placeholder="e.g. Curated with love · Pangasinan">
+ </section>
+
+ <section class="card">
+  <h2>04. Custom template settings</h2>
+  <p class="small">Adjust the colors and text above, then save your own setup in this browser.</p>
+  <div class="grid">
+   <button class="btn secondary" id="saveTemplate">Save my template</button>
+   <button class="btn secondary" id="loadTemplate">Load saved template</button>
+  </div>
+  <p class="small" id="templateStatus">Your custom template is stored only on this device/browser.</p>
+ </section>
+
+ <section class="card">
+  <h2>05. Preview your catalog</h2>
+  <div id="previewWrap"><canvas id="canvas" width="1080" height="1350"></canvas></div>
+  <div class="actions">
+   <button class="btn" id="generate">Create preview</button>
+   <button class="btn secondary" id="download">Save image</button>
+  </div>
+  <p class="small">Tip: tap “Create preview” after changing photos, codes, or styling.</p>
+ </section>
+
+ <div class="notice"><strong>Important — AI transformation is not included in this free starter version.</strong><br>
+ This tool creates polished catalog layouts from your uploaded photos. It does not yet turn a mannequin photo into a realistic model wearing the garment. That needs a separate image-generation model or service. We are keeping this version free, private, and usable on your phone.</div>
+</main>
+<footer>Made for Lovely Thrift Shop · Free browser-based starter · No account required</footer>
+<script>
+const $=id=>document.getElementById(id);
+let files=[], images=[], layout='single';
+const canvas=$('canvas'), ctx=canvas.getContext('2d');
+const templates={
+ classic:{bg:'#f4f2ef',ink:'#292522'},
+ warm:{bg:'#eee3d8',ink:'#49372d'},
+ minimal:{bg:'#faf9f7',ink:'#34302c'}
+};
+function setTemplate(v){
+ if(templates[v]){$('bg').value=templates[v].bg;$('ink').value=templates[v].ink;}
+}
+$('template').addEventListener('change',e=>{setTemplate(e.target.value);draw();});
+$('photos').addEventListener('change',e=>{
+ files=Array.from(e.target.files||[]); images=[];
+ $('thumbs').innerHTML='';
+ files.forEach((f,i)=>{
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{images[i]=im;draw();};
+  im.src=url;
+  const d=document.createElement('div');d.className='thumb';
+  const pic=document.createElement('img');pic.src=url;
+  const s=document.createElement('span');s.textContent='PHOTO '+(i+1);
+  d.append(pic,s);$('thumbs').append(d);
+ });
+ $('photoCount').textContent=files.length?files.length+' photo(s) selected.':'No photos selected yet.';
+ draw();
+});
+$('layouts').addEventListener('click',e=>{
+ const b=e.target.closest('[data-layout]');if(!b)return;
+ layout=b.dataset.layout;
+ document.querySelectorAll('.pill').forEach(x=>x.classList.toggle('active',x===b));
+ draw();
+});
+['bg','ink','codes','caption','shop','collection','exportSize'].forEach(id=>$(id).addEventListener('input',draw));
+function sizeCanvas(){
+ const v=$('exportSize').value;
+ canvas.width=1080;canvas.height=v==='square'?1080:v==='story'?1920:1350;
+}
+function fitImage(im,x,y,w,h){
+ const ir=im.width/im.height, ar=w/h;let sx=0,sy=0,sw=im.width,sh=im.height;
+ if(ir>ar){sw=im.height*ar;sx=(im.width-sw)/2;}else{sh=im.width/ar;sy=(im.height-sh)/2;}
+ ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h);
+}
+function draw(){
+ sizeCanvas();
+ const W=canvas.width,H=canvas.height,bg=$('bg').value,ink=$('ink').value;
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ const margin=48,top=155,bottom=90,gap=18;
+ ctx.fillStyle=ink;ctx.textAlign='left';
+ ctx.font='600 25px Arial';ctx.fillText(($('shop').value||'LOVELY THRIFT SHOP').toUpperCase(),margin,55);
+ ctx.font='italic 42px Georgia';ctx.fillText($('collection').value||'HANDPICKED FINDS',margin,112);
+ const count=layout==='single'?1:layout==='duo'?2:3;
+ const slots=Math.min(count,Math.max(images.length,1));
+ const colW=(W-margin*2-gap*(count-1))/count;
+ const imgH=H-top-bottom-95;
+ for(let i=0;i<count;i++){
+  const x=margin+i*(colW+gap);
+  ctx.fillStyle='#ffffff';ctx.fillRect(x,top,colW,imgH);
+  if(images[i])fitImage(images[i],x+5,top+5,colW-10,imgH-10);
+  else{
+   ctx.fillStyle='#c9bdb2';ctx.textAlign='center';ctx.font='24px Arial';
+   ctx.fillText('UPLOAD PHOTO '+(i+1),x+colW/2,top+imgH/2);
+  }
+  const codes=($('codes').value||'').split(',').map(s=>s.trim()).filter(Boolean);
+  ctx.fillStyle=ink;ctx.textAlign='left';ctx.font='42px Georgia';
+  ctx.fillText(codes[i]||('LOOK 0'+(i+1)),x+12,top+58);
+ }
+ ctx.textAlign='center';ctx.fillStyle=ink;ctx.font='20px Arial';
+ ctx.fillText($('caption').value||'CURATED WITH LOVE',W/2,H-45);
+}
+$('generate').onclick=()=>{draw();$('previewWrap').scrollIntoView({behavior:'smooth',block:'center'});};
+$('download').onclick=()=>{
+ draw();const a=document.createElement('a');a.download='lovely-fashion-catalog.png';a.href=canvas.toDataURL('image/png');a.click();
+};
+$('saveTemplate').onclick=()=>{
+ const data={bg:$('bg').value,ink:$('ink').value,template:$('template').value,layout,shop:$('shop').value,collection:$('collection').value,caption:$('caption').value,exportSize:$('exportSize').value};
+ try{localStorage.setItem('lovelyFashionTemplate',JSON.stringify(data));$('templateStatus').textContent='Custom template saved on this device.';}catch(e){$('templateStatus').textContent='Could not save in this browser.'}
+};
+$('loadTemplate').onclick=()=>{
+ try{const d=JSON.parse(localStorage.getItem('lovelyFashionTemplate')||'null');if(!d){$('templateStatus').textContent='No saved template found yet.';return;}
+ Object.keys(d).forEach(k=>{if($(k))$(k).value=d[k];});
+ layout=d.layout||'single';document.querySelectorAll('.pill').forEach(x=>x.classList.toggle('active',x.dataset.layout===layout));draw();$('templateStatus').textContent='Your saved template has been loaded.';
+ }catch(e){$('templateStatus').textContent='Could not load template.'}
+};
+draw();
+</script>
+</body>
+</html>
